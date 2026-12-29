@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>App Link Checker for iPhone and Android | Miracuves</title>
+<meta name="description" content="Check the apple-app-site-association and assetlinks.json files that make website links open in your iPhone and Android app.">
+<link rel="canonical" href="https://miracuves-solutions.github.io/app-link-checker/"><meta name="theme-color" content="#FDF8F0">
+<meta property="og:title" content="App link checker"><meta property="og:description" content="Check the apple-app-site-association and assetlinks.json files that make website links open in your iPhone and Android app."><meta property="og:url" content="https://miracuves-solutions.github.io/app-link-checker/"><meta property="og:type" content="website">
+<link rel="icon" href="https://miracuves.com/favicon.ico"><link rel="preload" href="https://miracuves-solutions.github.io/pjs-800.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "App link checker", "url": "https://miracuves-solutions.github.io/app-link-checker/", "description": "Check the apple-app-site-association and assetlinks.json files that make website links open in your iPhone and Android app.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "@id": "https://miracuves.com/#organization", "name": "Miracuves Solutions", "url": "https://miracuves.com/"}}</script>
+<style>
+@font-face{font-family:PJS;src:url(https://miracuves-solutions.github.io/pjs-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:PJS;src:url(https://miracuves-solutions.github.io/pjs-600.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:PJS;src:url(https://miracuves-solutions.github.io/pjs-800.woff2) format("woff2");font-weight:700 800;font-display:swap}
+:root{color-scheme:light;--ivory:#FDF8F0;--cream:#FBEFDF;--ink:#2B1A10;--umber:#6B4F3A;--maroon:#9F1239;--saffron:#C2410C;--saffron-dk:#9A3412;--gold:#D4A017;--gold-lt:#E3B341;--band:#3B0D11;--line:#E9D9C4;--sand:#F1E2CF;--good:#166534;--field:#9A7F68}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+body{background:var(--ivory);color:var(--ink);font:400 17px/1.6 PJS,system-ui,sans-serif}
+a{color:var(--maroon);text-underline-offset:4px}:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px}header img{display:block;height:auto}
+nav{display:flex;gap:26px;font-weight:600;font-size:15px}nav a{color:var(--ink);text-decoration:none;padding:12px 0}nav a:hover{color:var(--maroon);text-decoration:underline}
+.intro{padding:clamp(28px,4vw,52px) 0 clamp(24px,3vw,36px)}
+h1{font-size:clamp(32px,4.6vw,56px);line-height:1.06;letter-spacing:-.04em;font-weight:800;text-wrap:balance;max-width:20ch}.intro p{margin-top:16px;max-width:62ch;font-size:clamp(17px,1.4vw,19px);color:var(--umber)}
+h2{font-size:clamp(24px,2.8vw,34px);line-height:1.15;letter-spacing:-.03em;font-weight:800;text-wrap:balance}h3{font-size:18px;font-weight:800;letter-spacing:-.01em}
+label,legend{font-weight:600;font-size:15.5px}fieldset{border:0;padding:0;min-width:0}legend{padding:0}
+input[type=text],input[type=number],input[type=url],select,textarea{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid var(--field);border-radius:8px;background:#fff;color:var(--ink);font:500 17px PJS,system-ui,sans-serif}
+textarea{min-height:230px;font:400 14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}[aria-invalid=true]{border-color:var(--maroon);background:#FFF1F2}
+.hint{font-size:14.5px;color:var(--umber);line-height:1.5}.err{font-size:14.5px;font-weight:600;color:var(--maroon)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:8px;background:var(--saffron);color:#fff;font:700 16px PJS,system-ui,sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:var(--saffron-dk)}
+.btn.q{background:transparent;color:var(--maroon);box-shadow:inset 0 0 0 1.5px var(--maroon)}.btn.q:hover{background:var(--maroon);color:#fff}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.more{background:var(--cream);padding:clamp(44px,5vw,72px) 0;margin-top:clamp(48px,6vw,80px)}.more .w{display:grid;grid-template-columns:4fr 7fr;gap:24px 64px}.more dl{border-top:1px solid var(--line)}.more dl div{padding:16px 0;border-bottom:1px solid var(--line)}.more dt{font-weight:800}.more dd{color:var(--umber)}
+.end{padding:clamp(40px,5vw,64px) 0}.end p{margin:12px 0 22px;max-width:60ch;color:var(--umber)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14.5px;color:var(--umber)}footer p+p{margin-top:6px}
+@media(max-width:820px){.more .w{grid-template-columns:1fr}}@media(max-width:420px){nav{gap:16px;font-size:14px}header img{width:132px}}
+@media print{header,footer,.more,.end,.noprint{display:none!important}body{background:#fff}}
+.site{border-top:2px solid var(--ink);padding-top:22px;margin-bottom:36px;display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}.f{display:grid;gap:6px;align-content:start}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.p{display:grid;gap:18px;align-content:start;background:var(--cream);border-radius:6px;padding:clamp(20px,2.6vw,32px)}.p h2{font-size:26px}.p code{font:500 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.out{list-style:none;padding:0;display:grid;gap:2px}.out li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45;overflow-wrap:anywhere}.out b{font-size:14.5px;line-height:1.6}.ok b{color:var(--good)}.warn b{color:#92400E}.bad b{color:var(--maroon)}.sum{font-size:20px;font-weight:800;letter-spacing:-.02em}
+@media(max-width:860px){.two,.site{grid-template-columns:minmax(0,1fr)}}</style></head><body>
+<header><div class="w"><a href="https://miracuves.com/"><img src="https://miracuves-solutions.github.io/logo.webp" width="180" height="38" alt="Miracuves"></a><nav aria-label="Main"><a href="https://miracuves-solutions.github.io/">Products</a><a href="https://miracuves.com/contact/">Contact</a></nav></div></header>
+<main><div class="w intro"><h1>App link checker</h1><p>Website links can open straight in your app, but only if two small files on your website are right. Paste each file here to find mistakes.</p></div>
+<noscript><p class="w">This tool needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+<div class="w"><div class="site"><div class="f"><label for="site">Your website</label><input id="site" type="text" placeholder="example.com" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="hint">Used for the links below and to load the Android file</p></div><div class="f"><label for="sample">A link to test (optional)</label><input id="sample" type="text" placeholder="/products/42" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="hint">For iPhone: does this address open the app?</p></div></div><div class="two"><form class="p" id="ios" novalidate><h2>iPhone and iPad</h2><p class="hint">File address: <code id="ios-u"></code></p><div class="f"><label for="appid">App ID (optional)</label><input id="appid" type="text" placeholder="ABCDE12345.com.example.app" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="hint">The 10-character prefix, a dot, then the bundle ID</p></div><div class="f"><label for="ios-t">Contents of apple-app-site-association</label><textarea id="ios-t" spellcheck="false" autocapitalize="off"></textarea><p class="hint" id="ios-h"></p></div><div class="row"><button class="btn">Check this file</button><button class="btn q" type="button" id="ios-x">Start from an example</button></div><div role="status" id="ios-r"></div></form><form class="p" id="and" novalidate><h2>Android</h2><p class="hint">File address: <code id="and-u"></code></p><div class="f"><label for="pkg">Package name (optional)</label><input id="pkg" type="text" placeholder="com.example.app" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="f"><label for="fp">SHA-256 fingerprint (optional)</label><input id="fp" type="text" placeholder="14:6D:E9:83:..." autocomplete="off" autocapitalize="off" spellcheck="false"><p class="hint">Using Play App Signing? Copy it from Play Console</p></div><div class="f"><label for="and-t">Contents of assetlinks.json</label><textarea id="and-t" spellcheck="false" autocapitalize="off"></textarea><p class="hint" id="and-h">Load asks Google's public Digital Asset Links service what it finds on your website. That sends the website name to Google.</p></div><div class="row"><button class="btn">Check this file</button><button class="btn q" type="button" id="and-l">Load from my website</button><button class="btn q" type="button" id="and-x">Start from an example</button></div><div role="status" id="and-r"></div></form></div></div>
+<section class="more"><div class="w"><h2>How to use the results</h2><dl><div><dt>Put the files in the right place</dt><dd>Both belong in the <strong>.well-known</strong> folder of your website, over HTTPS and without redirects. Each subdomain needs its own copy.</dd></div><div><dt>The iPhone file has no extension</dt><dd>It is called apple-app-site-association, not apple-app-site-association.json. Your app also needs the Associated Domains setting in Xcode.</dd></div><div><dt>Changes take time on iPhone</dt><dd>iPhones read the file through Apple's own network, not directly from your website. Apple says it requests the file within 24 hours, and devices check for updates about once a week.</dd></div><div><dt>The usual Android mistake</dt><dd>With Play App Signing, Google signs the app that users install. The fingerprint from your own keystore will usually not match, so copy the one in Play Console.</dd></div><div><dt>What this tool cannot see</dt><dd>It checks the files, not the settings inside your app. Test on a real iPhone and a real Android phone before launch.</dd></div><div><dt>Your data</dt><dd>The files you paste are checked in your browser and are not sent anywhere.</dd></div></dl></div></section>
+<section class="end"><div class="w"><h2>Building an app and a website together?</h2><p>Miracuves builds web, Android and iOS products that share one backend.</p><a class="btn" href="https://miracuves.com/contact/">Talk to Miracuves</a></div></section></main>
+<footer><div class="w"><p>Free tool by <a href="https://miracuves.com/">Miracuves</a>. <a href="https://github.com/Miracuves-Solutions/app-link-checker">See the code on GitHub</a>.</p><p>Miracuves is not affiliated with Apple or Google.</p></div></footer>
+<script type="module">
+import { checkApple, checkAndroid, cleanDomain, appleFile, androidFile, fromGoogle } from './check.js';
+const $ = id => document.getElementById(id), el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const WORD = { ok: 'Good', warn: 'Check', bad: 'Problem' };
+const host = () => cleanDomain($('site').value);
+function report(box, results) {
+  const n = results.filter(r => r.level === 'bad').length, w = results.filter(r => r.level === 'warn').length;
+  const order = { bad: 0, warn: 1, ok: 2 }, sorted = [...results].sort((a, b) => order[a.level] - order[b.level]);
+  box.replaceChildren(el('p', { className: 'sum', textContent: n ? `${n} ${n === 1 ? 'problem' : 'problems'} to fix` : w ? 'No problems, but read the notes' : 'No problems found' }), el('ul', { className: 'out' }, ...sorted.map(r => el('li', { className: r.level }, el('b', { textContent: WORD[r.level] }), el('span', { textContent: r.text })))));
+}
+function addresses() {
+  const h = host() ?? 'example.com';
+  $('ios-u').textContent = `https://${h}/.well-known/apple-app-site-association`; $('and-u').textContent = `https://${h}/.well-known/assetlinks.json`;
+  const a = el('a', { href: `https://app-site-association.cdn-apple.com/a/v1/${h}`, target: '_blank', rel: 'noopener', textContent: 'Open the copy Apple holds for your website' });
+  $('ios-h').replaceChildren(...(host() ? [a, ' and paste it here.'] : ['Enter your website above to get a link to the copy Apple holds.']));
+}
+function sample() {
+  const v = $('sample').value.trim(); if (!v) return {};
+  try { return { url: new URL(v, `https://${host() ?? 'example.com'}`) }; } catch { return { error: { level: 'bad', text: 'The link to test is not a valid address.' } }; }
+}
+$('site').addEventListener('input', addresses);
+$('ios').addEventListener('submit', e => { e.preventDefault(); const s = sample(); report($('ios-r'), [...(s.error ? [s.error] : []), ...checkApple($('ios-t').value, { appId: $('appid').value, url: s.url })]); });
+$('and').addEventListener('submit', e => { e.preventDefault(); report($('and-r'), checkAndroid($('and-t').value, { pkg: $('pkg').value, print: $('fp').value })); });
+$('ios-x').addEventListener('click', () => { $('ios-t').value = appleFile($('appid').value.trim()); $('ios-r').replaceChildren(); });
+$('and-x').addEventListener('click', () => { const f = $('fp').value.trim().toUpperCase(); $('and-t').value = androidFile($('pkg').value.trim(), f ? [f] : []); $('and-r').replaceChildren(); });
+$('and-l').addEventListener('click', async () => {
+  const h = host(), say = text => report($('and-r'), [{ level: 'bad', text }]);
+  if (!h) { say('Enter your website at the top first, for example example.com.'); $('site').focus(); return; }
+  $('and-l').disabled = true; $('and-l').textContent = 'Loading';
+  try {
+    const u = new URL('https://digitalassetlinks.googleapis.com/v1/statements:list'); u.searchParams.set('source.web.site', `https://${h}`); u.searchParams.set('relation', 'delegate_permission/common.handle_all_urls');
+    const res = await fetch(u, { signal: AbortSignal.timeout(15000) }), data = await res.json();
+    if (data.errorCode?.length || !res.ok) say(`Google could not read the file on ${h}. ${/404/.test(data.debugString ?? '') ? 'The file was not found (404).' : 'Check that it opens over HTTPS without a redirect and is valid JSON.'}`);
+    else if (!data.statements?.length) say(`Google found no Android app linked to ${h}.`);
+    else { $('and-t').value = fromGoogle(data); report($('and-r'), [{ level: 'ok', text: `Loaded what Google reads from ${h}. Other entries in your file are not shown.` }, ...checkAndroid($('and-t').value, { pkg: $('pkg').value, print: $('fp').value })]); }
+  } catch { say('Google did not answer. Try again, or paste the file yourself.'); }
+  $('and-l').disabled = false; $('and-l').textContent = 'Load from my website';
+});
+addresses();
+</script></body></html>
